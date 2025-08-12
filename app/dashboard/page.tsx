@@ -25,7 +25,7 @@ export default function DashboardPage() {
       return
     }
 
-    if (user.role === 'hr') {
+    if (user.role === 'HRD') {
       router.push('/hr/dashboard')
       return
     }

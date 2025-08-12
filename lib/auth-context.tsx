@@ -2,7 +2,8 @@
 
 import React, { createContext, useContext, useState, useEffect } from 'react'
 import { User, AuthContextType } from './types'
-import { mockUsers } from './mock-data'
+import { registerUser } from './api/register' // pastikan path sesuai dengan struktur folder
+import { loginUser } from './api/login'     // buat fungsi ini untuk call API login
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
@@ -11,75 +12,49 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
-    // Check for stored user session
     const storedUser = localStorage.getItem('user')
     if (storedUser) {
       try {
         setUser(JSON.parse(storedUser))
-      } catch (error) {
+      } catch {
         localStorage.removeItem('user')
       }
     }
     setIsLoading(false)
   }, [])
 
-  const login = async (email: string, password: string, role: 'user' | 'hr' = 'user'): Promise<boolean> => {
+  const login = async (
+    email: string,
+    password: string,
+    role: 'user' | 'hr' = 'user'
+  ): Promise<boolean> => {
     setIsLoading(true)
-    
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1000))
-    
-    const foundUser = mockUsers.find(u => u.email === email && u.role === role)
-    
-    if (foundUser) {
-      const userWithTimestamp = {
-        ...foundUser,
-        updatedAt: new Date().toISOString()
-      }
-      setUser(userWithTimestamp)
-      localStorage.setItem('user', JSON.stringify(userWithTimestamp))
-      setIsLoading(false)
+    try {
+      const loggedInUser = await loginUser({ email, password, role })
+      setUser(loggedInUser)
+      localStorage.setItem('user', JSON.stringify(loggedInUser))
       return true
+    } catch (err) {
+      console.error('Login error:', err)
+      return false
+    } finally {
+      setIsLoading(false)
     }
-    
-    setIsLoading(false)
-    return false
   }
 
-  const register = async (userData: Partial<User> & { password: string }): Promise<boolean> => {
+  const register = async (
+    userData: Partial<User> & { password: string }
+  ): Promise<boolean> => {
     setIsLoading(true)
-    
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1000))
-    
-    // Check if email already exists
-    const existingUser = mockUsers.find(u => u.email === userData.email)
-    if (existingUser) {
-      setIsLoading(false)
+    try {
+      await registerUser(userData) // panggil API backend
+      return true
+    } catch (err) {
+      console.error('Register error:', err)
       return false
+    } finally {
+      setIsLoading(false)
     }
-    
-    const newUser: User = {
-      id: Date.now().toString(),
-      email: userData.email!,
-      name: userData.name!,
-      role: userData.role || 'user',
-      avatar: userData.avatar,
-      phone: userData.phone,
-      location: userData.location,
-      bio: userData.bio,
-      skills: userData.skills || [],
-      experience: userData.experience || [],
-      education: userData.education || [],
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString()
-    }
-    
-    mockUsers.push(newUser)
-    setUser(newUser)
-    localStorage.setItem('user', JSON.stringify(newUser))
-    setIsLoading(false)
-    return true
   }
 
   const logout = () => {
@@ -89,31 +64,27 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const updateProfile = (userData: Partial<User>) => {
     if (user) {
-      const updatedUser = { 
-        ...user, 
+      const updatedUser = {
+        ...user,
         ...userData,
         updatedAt: new Date().toISOString()
       }
       setUser(updatedUser)
       localStorage.setItem('user', JSON.stringify(updatedUser))
-      
-      // Update in mock data
-      const userIndex = mockUsers.findIndex(u => u.id === user.id)
-      if (userIndex !== -1) {
-        mockUsers[userIndex] = updatedUser
-      }
     }
   }
 
   return (
-    <AuthContext.Provider value={{
-      user,
-      login,
-      register,
-      logout,
-      updateProfile,
-      isLoading
-    }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        login,
+        register,
+        logout,
+        updateProfile,
+        isLoading
+      }}
+    >
       {children}
     </AuthContext.Provider>
   )

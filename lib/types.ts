@@ -2,7 +2,7 @@ export interface User {
   id: string
   email: string
   name: string
-  role: 'user' | 'hr'
+  role: 'SOCIETY' | 'HRD'
   avatar?: string
   phone?: string
   location?: string

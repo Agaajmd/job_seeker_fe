@@ -17,34 +17,48 @@ import { useAuth } from '@/lib/auth-context'
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
 import { PageTransition } from '@/components/page-transition'
-import { loginSchema, LoginFormData } from '@/lib/validations'
+import { loginSchema } from '@/lib/validations'
+import { joiResolver } from '@hookform/resolvers/joi'
+import { useLogin } from '@/lib/hooks/userLogin'
 
 export default function LoginPage() {
   const [userType, setUserType] = useState<'user' | 'hr'>('user')
   const [showPassword, setShowPassword] = useState(false)
+  const { mutateAsync, isPending } = useLogin();
   const { login, isLoading } = useAuth()
   const router = useRouter()
 
-  const form = useForm<LoginFormData>({
-    resolver: zodResolver(loginSchema),
+  const form = useForm({
+    resolver: joiResolver(loginSchema),
     defaultValues: {
+      username: '',
       email: '',
       password: '',
-      role: 'user'
     }
   })
+const onLogin = async (data: any) => {
+  try {
+     const res =await mutateAsync({
+      email: data.email,
+      username: data.username, 
+      password: data.password
+    });
 
-  const onSubmit = async (data: LoginFormData) => {
-    const success = await login(data.email, data.password, userType)
-    
-    if (success) {
-      router.push(userType === 'hr' ? '/hr/dashboard' : '/dashboard')
-    } else {
-      form.setError('root', {
-        message: 'Email atau password tidak valid'
-      })
+    // Simpan token atau data user jika API mengembalikan
+    if (res?.token) {
+      localStorage.setItem('token', res.token);
     }
+
+    // Arahkan sesuai role
+    router.push(res?.role === 'HRD' ? '/hr/dashboard' : '/dashboard');
+
+  } catch (err: any) {
+    form.setError('root', {
+      message: err.message || 'Terjadi kesalahan saat login'
+    });
   }
+};
+
 
   return (
     <PageTransition>
@@ -90,12 +104,26 @@ export default function LoginPage() {
                       <TabsTrigger value="hr">HR / Perusahaan</TabsTrigger>
                     </TabsList>
 
-                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                    <form onSubmit={form.handleSubmit(onLogin)} className="space-y-4">
                       {form.formState.errors.root && (
                         <Alert variant="destructive">
                           <AlertDescription>{form.formState.errors.root.message}</AlertDescription>
                         </Alert>
                       )}
+
+                      <div className="space-y-2">
+                        <Label htmlFor="username">Username</Label>
+                        <Input
+                          id="username"
+                          type="text"
+                          placeholder="Masukkan username Anda"
+                          {...form.register('username')}
+                          disabled={isLoading}
+                        />
+                        {form.formState.errors.username && (
+                          <p className="text-sm text-destructive">{form.formState.errors.username.message}</p>
+                        )}
+                      </div>
 
                       <div className="space-y-2">
                         <Label htmlFor="email">Email</Label>
