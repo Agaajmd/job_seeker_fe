@@ -2,9 +2,9 @@
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import { useForm, useFieldArray } from 'react-hook-form'
+import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { motion } from 'framer-motion'
+import { motion } from '@/components/motion'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -21,7 +21,6 @@ import { Footer } from '@/components/footer'
 import { PageTransition } from '@/components/page-transition'
 import { ProfileSkeleton } from '@/components/ui/loading-skeleton'
 import { useAuth } from '@/lib/auth-context'
-import { useToast } from '@/hooks/use-toast'
 import { profileSchema, experienceSchema, educationSchema, ProfileFormData, ExperienceFormData, EducationFormData } from '@/lib/validations'
 import { Experience, Education } from '@/lib/types'
 
@@ -43,7 +42,6 @@ const itemVariants = {
 export default function ProfilePage() {
   const { user, updateProfile } = useAuth()
   const router = useRouter()
-  const { toast } = useToast()
   const [isLoading, setIsLoading] = useState(true)
   const [isEditing, setIsEditing] = useState(false)
   const [newSkill, setNewSkill] = useState('')
@@ -61,13 +59,20 @@ export default function ProfilePage() {
       phone: user?.phone || '',
       location: user?.location || '',
       bio: user?.bio || '',
+      headline: user?.headline || '',
+      currentPosition: user?.currentPosition || '',
+      website: user?.website || '',
+      linkedin: user?.linkedin || '',
+      github: user?.github || '',
+      openToWork: user?.openToWork ?? true,
+      expectedSalary: user?.expectedSalary || '',
       skills: user?.skills || []
     }
   })
 
   // Experience form
   const experienceForm = useForm<ExperienceFormData>({
-    resolver: zodResolver(experienceSchema),
+    resolver: zodResolver(experienceSchema) as any,
     defaultValues: {
       company: '',
       position: '',
@@ -109,6 +114,13 @@ export default function ProfilePage() {
       phone: user.phone || '',
       location: user.location || '',
       bio: user.bio || '',
+      headline: user.headline || '',
+      currentPosition: user.currentPosition || '',
+      website: user.website || '',
+      linkedin: user.linkedin || '',
+      github: user.github || '',
+      openToWork: user.openToWork ?? true,
+      expectedSalary: user.expectedSalary || '',
       skills: user.skills || []
     })
 
@@ -119,20 +131,13 @@ export default function ProfilePage() {
     try {
       updateProfile(data)
       setIsEditing(false)
-      toast({
-        title: "Profil berhasil diperbarui",
-        description: "Informasi profil Anda telah disimpan.",
-      })
+  // Notification removed
     } catch (error) {
-      toast({
-        title: "Gagal memperbarui profil",
-        description: "Terjadi kesalahan saat menyimpan profil.",
-        variant: "destructive"
-      })
+  // Notification removed
     }
   }
 
-  const onExperienceSubmit = async (data: ExperienceFormData) => {
+  const onExperienceSubmit: (data: ExperienceFormData) => Promise<void> = async (data) => {
     try {
       const newExperience: Experience = {
         id: editingExperience?.id || Date.now().toString(),
@@ -154,16 +159,9 @@ export default function ProfilePage() {
       setEditingExperience(null)
       experienceForm.reset()
       
-      toast({
-        title: "Pengalaman berhasil disimpan",
-        description: "Informasi pengalaman kerja telah ditambahkan.",
-      })
+  // Notification removed
     } catch (error) {
-      toast({
-        title: "Gagal menyimpan pengalaman",
-        description: "Terjadi kesalahan saat menyimpan pengalaman.",
-        variant: "destructive"
-      })
+  // Notification removed
     }
   }
 
@@ -189,16 +187,9 @@ export default function ProfilePage() {
       setEditingEducation(null)
       educationForm.reset()
       
-      toast({
-        title: "Pendidikan berhasil disimpan",
-        description: "Informasi pendidikan telah ditambahkan.",
-      })
+  // Notification removed
     } catch (error) {
-      toast({
-        title: "Gagal menyimpan pendidikan",
-        description: "Terjadi kesalahan saat menyimpan pendidikan.",
-        variant: "destructive"
-      })
+  // Notification removed
     }
   }
 
@@ -220,19 +211,13 @@ export default function ProfilePage() {
   const deleteExperience = (id: string) => {
     const updatedExperience = user?.experience?.filter(exp => exp.id !== id) || []
     updateProfile({ experience: updatedExperience })
-    toast({
-      title: "Pengalaman dihapus",
-      description: "Pengalaman kerja telah dihapus dari profil.",
-    })
+  // Notification removed
   }
 
   const deleteEducation = (id: string) => {
     const updatedEducation = user?.education?.filter(edu => edu.id !== id) || []
     updateProfile({ education: updatedEducation })
-    toast({
-      title: "Pendidikan dihapus",
-      description: "Informasi pendidikan telah dihapus dari profil.",
-    })
+  // Notification removed
   }
 
   const editExperience = (experience: Experience) => {
@@ -365,6 +350,10 @@ export default function ProfilePage() {
                           <Separator />
 
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div className="space-y-2 md:col-span-2">
+                              <Label htmlFor="headline">Headline</Label>
+                              <Input id="headline" placeholder="Contoh: Frontend Engineer | React | TypeScript" {...profileForm.register('headline')} />
+                            </div>
                             <div className="space-y-2">
                               <Label htmlFor="name">Nama Lengkap</Label>
                               <Input
@@ -393,6 +382,11 @@ export default function ProfilePage() {
                             </div>
 
                             <div className="space-y-2">
+                              <Label htmlFor="currentPosition">Posisi Saat Ini</Label>
+                              <Input id="currentPosition" placeholder="Contoh: Frontend Engineer di PT Maju Jaya" {...profileForm.register('currentPosition')} />
+                            </div>
+
+                            <div className="space-y-2">
                               <Label htmlFor="phone">Nomor Telepon</Label>
                               <Input
                                 id="phone"
@@ -417,6 +411,35 @@ export default function ProfilePage() {
                               placeholder="Ceritakan tentang diri Anda..."
                               {...profileForm.register('bio')}
                             />
+                          </div>
+
+                          {/* Links and Availability */}
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div className="space-y-2">
+                              <Label htmlFor="website">Website</Label>
+                              <Input id="website" placeholder="https://example.com" {...profileForm.register('website')} />
+                              {profileForm.formState.errors.website && (
+                                <p className="text-sm text-destructive">{profileForm.formState.errors.website.message as any}</p>
+                              )}
+                            </div>
+                            <div className="space-y-2">
+                              <Label htmlFor="linkedin">LinkedIn</Label>
+                              <Input id="linkedin" placeholder="https://linkedin.com/in/username" {...profileForm.register('linkedin')} />
+                              {profileForm.formState.errors.linkedin && (
+                                <p className="text-sm text-destructive">{profileForm.formState.errors.linkedin.message as any}</p>
+                              )}
+                            </div>
+                            <div className="space-y-2">
+                              <Label htmlFor="github">GitHub</Label>
+                              <Input id="github" placeholder="https://github.com/username" {...profileForm.register('github')} />
+                              {profileForm.formState.errors.github && (
+                                <p className="text-sm text-destructive">{profileForm.formState.errors.github.message as any}</p>
+                              )}
+                            </div>
+                            <div className="space-y-2">
+                              <Label htmlFor="expectedSalary">Ekspektasi Gaji</Label>
+                              <Input id="expectedSalary" placeholder="Contoh: Rp 12-18jt/bulan" {...profileForm.register('expectedSalary')} />
+                            </div>
                           </div>
 
                           {/* Skills Section */}
@@ -574,7 +597,7 @@ export default function ProfilePage() {
                             Masukkan detail pengalaman kerja Anda
                           </DialogDescription>
                         </DialogHeader>
-                        <form onSubmit={experienceForm.handleSubmit(onExperienceSubmit)} className="space-y-4">
+                        <form onSubmit={(experienceForm.handleSubmit as any)(onExperienceSubmit)} className="space-y-4">
                           <div className="grid grid-cols-2 gap-4">
                             <div className="space-y-2">
                               <Label htmlFor="company">Perusahaan</Label>
@@ -683,14 +706,14 @@ export default function ProfilePage() {
                               <div>
                                 <h3 className="font-semibold">{exp.position}</h3>
                                 <p className="text-muted-foreground">{exp.company}</p>
-                                <p className="text-sm text-muted-foreground">
+                                <div className="text-sm text-muted-foreground">
                                   {exp.startDate} - {exp.current ? 'Sekarang' : exp.endDate}
                                   {exp.current && (
                                     <Badge variant="secondary" className="ml-2">
                                       Saat ini
                                     </Badge>
                                   )}
-                                </p>
+                                </div>
                                 <p className="text-sm mt-2">{exp.description}</p>
                               </div>
                             </div>
@@ -858,14 +881,14 @@ export default function ProfilePage() {
                               <div>
                                 <h3 className="font-semibold">{edu.degree}</h3>
                                 <p className="text-muted-foreground">{edu.institution}</p>
-                                <p className="text-sm text-muted-foreground">
+                                <div className="text-sm text-muted-foreground">
                                   {edu.field} • {edu.startDate} - {edu.endDate}
                                   {edu.gpa && (
-                                    <span className="ml-2">
+                                    <div className="ml-2 inline-block">
                                       <Badge variant="secondary">IPK: {edu.gpa}</Badge>
-                                    </span>
+                                    </div>
                                   )}
-                                </p>
+                                </div>
                               </div>
                             </div>
                             <div className="flex items-center space-x-2">

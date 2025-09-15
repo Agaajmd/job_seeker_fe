@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { motion } from 'framer-motion'
+import { motion } from '@/components/motion'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -45,8 +45,13 @@ export default function HRDashboardPage() {
       return
     }
 
+<<<<<<< HEAD
     if (user.role !== 'HRD') {
       router.push('/dashboard')
+=======
+    if (user.role !== 'hr') {
+      router.push('/activity')
+>>>>>>> 749161f (add companies and about)
       return
     }
 
@@ -337,14 +342,6 @@ export default function HRDashboardPage() {
                                 <Eye className="h-4 w-4" />
                               </Link>
                             </Button>
-                            <Button variant="outline" size="sm" asChild>
-                              <Link href={`/hr/jobs/${job.id}/edit`}>
-                                <Edit className="h-4 w-4" />
-                              </Link>
-                            </Button>
-                            <Button variant="outline" size="sm" className="text-destructive hover:text-destructive">
-                              <Trash2 className="h-4 w-4" />
-                            </Button>
                           </div>
                         </div>
                       </CardContent>
@@ -436,7 +433,7 @@ export default function HRDashboardPage() {
                         <div key={job.id} className="flex items-center justify-between">
                           <div>
                             <p className="font-medium">{job.title}</p>
-                            <p className="text-sm text-muted-foreground">{job.views} views</p>
+                            <p className="text-sm text-muted-foreground">{job.views} tayangan</p>
                           </div>
                           <Badge variant="secondary">
                             {getApplicationsByJobId(job.id).length} aplikasi

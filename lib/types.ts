@@ -7,6 +7,13 @@ export interface User {
   phone?: string
   location?: string
   bio?: string
+  headline?: string
+  currentPosition?: string
+  website?: string
+  linkedin?: string
+  github?: string
+  openToWork?: boolean
+  expectedSalary?: string
   skills?: string[]
   experience?: Experience[]
   education?: Education[]

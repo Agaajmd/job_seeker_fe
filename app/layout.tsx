@@ -4,25 +4,27 @@ import { Inter } from 'next/font/google'
 import './globals.css'
 import { ThemeProvider } from '@/components/theme-provider'
 import { AuthProvider } from '@/lib/auth-context'
+<<<<<<< HEAD
 import { Toaster } from '@/components/ui/toaster'
 import { ReactQueryProvider } from '@/components/ReactQueryProvider';
 
 const queryClient = new QueryClient();
+=======
+>>>>>>> 749161f (add companies and about)
 
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'JobPortal - Find Your Dream Job',
+  title: 'aga job seeker - Find Your Dream Job',
   description: 'Professional job portal for finding the best career opportunities in Indonesia',
   keywords: 'jobs, career, employment, Indonesia, job search, recruitment',
-  authors: [{ name: 'JobPortal Team' }],
+  authors: [{ name: 'aga job seeker Team' }],
   openGraph: {
-    title: 'JobPortal - Find Your Dream Job',
+    title: 'aga job seeker - Find Your Dream Job',
     description: 'Professional job portal for finding the best career opportunities',
     type: 'website',
     locale: 'id_ID',
   },
-    generator: 'v0.dev'
 }
 
 export default function RootLayout({
@@ -37,6 +39,7 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.ico" />
       </head>
       <body className={inter.className}>
+<<<<<<< HEAD
         <ReactQueryProvider>
           <ThemeProvider
             attribute="class"
@@ -50,6 +53,18 @@ export default function RootLayout({
             </AuthProvider>
           </ThemeProvider>
         </ReactQueryProvider>
+=======
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          enableSystem
+          disableTransitionOnChange={false}
+        >
+          <AuthProvider>
+            {children}
+          </AuthProvider>
+        </ThemeProvider>
+>>>>>>> 749161f (add companies and about)
       </body>
     </html>
   )

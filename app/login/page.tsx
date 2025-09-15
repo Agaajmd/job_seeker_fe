@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { motion } from 'framer-motion'
+import { motion } from '@/components/motion'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -28,8 +28,13 @@ export default function LoginPage() {
   const { login, isLoading } = useAuth()
   const router = useRouter()
 
+<<<<<<< HEAD
   const form = useForm({
     resolver: joiResolver(loginSchema),
+=======
+  const form = useForm<LoginFormData>({
+    resolver: zodResolver(loginSchema) as any,
+>>>>>>> 749161f (add companies and about)
     defaultValues: {
       username: '',
       email: '',
@@ -44,9 +49,21 @@ const onLogin = async (data: any) => {
       password: data.password
     });
 
+<<<<<<< HEAD
     // Simpan token atau data user jika API mengembalikan
     if (res?.token) {
       localStorage.setItem('token', res.token);
+=======
+  const onSubmit = async (data: LoginFormData) => {
+    const success = await login(data.email, data.password, userType)
+    
+    if (success) {
+      router.push(userType === 'hr' ? '/hr/dashboard' : '/activity')
+    } else {
+      form.setError('root', {
+        message: 'Email atau password tidak valid'
+      })
+>>>>>>> 749161f (add companies and about)
     }
 
     // Arahkan sesuai role
@@ -104,7 +121,11 @@ const onLogin = async (data: any) => {
                       <TabsTrigger value="hr">HR / Perusahaan</TabsTrigger>
                     </TabsList>
 
+<<<<<<< HEAD
                     <form onSubmit={form.handleSubmit(onLogin)} className="space-y-4">
+=======
+                    <form onSubmit={(form.handleSubmit as any)(onSubmit)} className="space-y-4">
+>>>>>>> 749161f (add companies and about)
                       {form.formState.errors.root && (
                         <Alert variant="destructive">
                           <AlertDescription>{form.formState.errors.root.message}</AlertDescription>

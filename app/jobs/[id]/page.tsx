@@ -18,13 +18,11 @@ import { Footer } from '@/components/footer'
 import { mockJobs, mockApplications } from '@/lib/mock-data'
 import { Job, Application } from '@/lib/types'
 import { useAuth } from '@/lib/auth-context'
-import { useToast } from '@/hooks/use-toast'
 
 export default function JobDetailPage() {
   const params = useParams()
   const router = useRouter()
   const { user } = useAuth()
-  const { toast } = useToast()
   const [job, setJob] = useState<Job | null>(null)
   const [coverLetter, setCoverLetter] = useState('')
   const [hasApplied, setHasApplied] = useState(false)
@@ -82,11 +80,6 @@ export default function JobDetailPage() {
     }
 
     if (user.role === 'hr') {
-      toast({
-        title: "Access Denied",
-        description: "HR accounts cannot apply for jobs.",
-        variant: "destructive"
-      })
       return
     }
 
@@ -109,10 +102,7 @@ export default function JobDetailPage() {
     setIsApplying(false)
     setCoverLetter('')
 
-    toast({
-      title: "Application Submitted!",
-      description: "Your application has been sent successfully.",
-    })
+  // Notification removed
   }
 
   if (!job) {
@@ -304,7 +294,7 @@ export default function JobDetailPage() {
                   <Alert>
                     <CheckCircle className="h-4 w-4" />
                     <AlertDescription>
-                      You have already applied for this job. Check your application status in your dashboard.
+                      You have already applied for this job. Check your application status in your activity page.
                     </AlertDescription>
                   </Alert>
                 ) : isExpired ? (

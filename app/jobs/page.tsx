@@ -246,9 +246,9 @@ function JobsContent() {
 
             {/* Job Cards */}
             {filteredJobs.length > 0 ? (
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
                 {filteredJobs.map((job, index) => (
-                  <div key={job.id} style={{ animationDelay: `${index * 0.1}s` }}>
+                  <div key={job.id} className="h-full" style={{ animationDelay: `${index * 0.1}s` }}>
                     <JobCard job={job} />
                   </div>
                 ))}

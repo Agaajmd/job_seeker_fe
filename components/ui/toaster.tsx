@@ -10,12 +10,17 @@ import {
   ToastViewport,
 } from "@/components/ui/toast"
 
+// Toaster retained as a no-op wrapper to avoid breaking layouts; it renders nothing when there are no toasts
 export function Toaster() {
   const { toasts } = useToast()
 
+  if (!toasts || toasts.length === 0) {
+    return null
+  }
+
   return (
     <ToastProvider>
-      {toasts.map(function ({ id, title, description, action, ...props }) {
+      {toasts.map(function ({ id, title, description, action, ...props }: any) {
         return (
           <Toast key={id} {...props}>
             <div className="grid gap-1">

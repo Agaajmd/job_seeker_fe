@@ -1,9 +1,20 @@
+"use client"
+
 import Link from 'next/link'
-import { motion } from 'framer-motion'
-import { Briefcase, Mail, Phone, MapPin, Facebook, Twitter, Instagram, Linkedin } from 'lucide-react'
+import { motion } from '@/components/motion'
+import * as Lucide from 'lucide-react'
 
 export function Footer() {
   const currentYear = new Date().getFullYear()
+  const FallbackIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <circle cx="12" cy="12" r="10" />
+    </svg>
+  )
+  const BriefcaseIcon = ((Lucide as any)["Briefcase"] as React.ComponentType<React.SVGProps<SVGSVGElement>>) || FallbackIcon
+  const MailIcon = ((Lucide as any)["Mail"] as React.ComponentType<React.SVGProps<SVGSVGElement>>) || FallbackIcon
+  const PhoneIcon = ((Lucide as any)["Phone"] as React.ComponentType<React.SVGProps<SVGSVGElement>>) || FallbackIcon
+  const MapPinIcon = ((Lucide as any)["MapPin"] as React.ComponentType<React.SVGProps<SVGSVGElement>>) || FallbackIcon
 
   const footerLinks = {
     jobSeeker: [
@@ -37,11 +48,11 @@ export function Footer() {
   }
 
   const socialLinks = [
-    { name: 'Facebook', icon: Facebook, href: '#' },
-    { name: 'Twitter', icon: Twitter, href: '#' },
-    { name: 'Instagram', icon: Instagram, href: '#' },
-    { name: 'LinkedIn', icon: Linkedin, href: '#' }
-  ]
+    { name: 'Facebook', icon: 'Facebook', href: '#' },
+    { name: 'Twitter', icon: 'Twitter', href: '#' },
+    { name: 'Instagram', icon: 'Instagram', href: '#' },
+    { name: 'LinkedIn', icon: 'Linkedin', href: '#' }
+  ] as const
 
   return (
     <footer className="bg-muted/50 border-t">
@@ -50,29 +61,29 @@ export function Footer() {
           {/* Logo and Description */}
           <div className="lg:col-span-1 space-y-4">
             <Link href="/" className="flex items-center space-x-2">
-              <motion.div
-                whileHover={{ rotate: 360 }}
-                transition={{ duration: 0.5 }}
-              >
-                <Briefcase className="h-6 w-6 text-primary" />
+              <motion.div whileHover={{ rotate: 360 }} transition={{ duration: 0.5 }}>
+                {BriefcaseIcon ? <BriefcaseIcon className="h-6 w-6 text-primary" /> : null}
               </motion.div>
-              <span className="text-lg font-bold text-primary">JobPortal</span>
+              <span className="text-lg font-bold text-primary">aga job seeker</span>
             </Link>
             <p className="text-sm text-muted-foreground">
               Portal lowongan kerja terdepan di Indonesia. Temukan karir impianmu dan 
               kembangkan potensi terbaikmu bersama perusahaan terbaik.
             </p>
             <div className="flex space-x-4">
-              {socialLinks.map((social) => (
-                <Link
-                  key={social.name}
-                  href={social.href}
-                  className="text-muted-foreground hover:text-primary transition-colors"
-                >
-                  <social.icon className="h-5 w-5" />
-                  <span className="sr-only">{social.name}</span>
-                </Link>
-              ))}
+              {socialLinks.map((social) => {
+                const Icon = ((Lucide as any)[social.icon] as React.ComponentType<React.SVGProps<SVGSVGElement>>) || FallbackIcon
+                return (
+                  <Link
+                    key={social.name}
+                    href={social.href}
+                    className="text-muted-foreground hover:text-primary transition-colors"
+                  >
+                    <Icon className="h-5 w-5" />
+                    <span className="sr-only">{social.name}</span>
+                  </Link>
+                )
+              })}
             </div>
           </div>
 
@@ -145,15 +156,15 @@ export function Footer() {
             
             <div className="pt-4 space-y-2 text-sm text-muted-foreground">
               <div className="flex items-center space-x-2">
-                <Mail className="h-4 w-4" />
-                <span>support@jobportal.id</span>
+                {MailIcon ? <MailIcon className="h-4 w-4" /> : null}
+                <span>support@agajobseeker.id</span>
               </div>
               <div className="flex items-center space-x-2">
-                <Phone className="h-4 w-4" />
+                {PhoneIcon ? <PhoneIcon className="h-4 w-4" /> : null}
                 <span>+62 21 1234 5678</span>
               </div>
               <div className="flex items-center space-x-2">
-                <MapPin className="h-4 w-4" />
+                {MapPinIcon ? <MapPinIcon className="h-4 w-4" /> : null}
                 <span>Jakarta, Indonesia</span>
               </div>
             </div>
@@ -161,7 +172,7 @@ export function Footer() {
         </div>
 
         <div className="border-t mt-8 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-muted-foreground">
-          <p>&copy; {currentYear} JobPortal Indonesia. Semua hak dilindungi.</p>
+          <p>&copy; {currentYear} aga job seeker Indonesia. Semua hak dilindungi.</p>
           <div className="flex space-x-4 mt-4 md:mt-0">
             <Link href="/privacy" className="hover:text-primary transition-colors">
               Kebijakan Privasi

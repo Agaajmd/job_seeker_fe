@@ -1,5 +1,6 @@
-'use client'
+import { redirect } from 'next/navigation'
 
+<<<<<<< HEAD
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -369,4 +370,8 @@ export default function DashboardPage() {
       <Footer />
     </div>
   )
+=======
+export default function DashboardRedirect() {
+  redirect('/activity')
+>>>>>>> 749161f (add companies and about)
 }

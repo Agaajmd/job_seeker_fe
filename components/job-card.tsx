@@ -50,7 +50,7 @@ export function JobCard({ job }: JobCardProps) {
   }
 
   return (
-    <Card className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1 animate-fade-in">
+    <Card className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1 animate-fade-in h-full flex flex-col">
       <CardHeader className="pb-3">
         <div className="flex items-start justify-between">
           <div className="flex items-center space-x-3">
@@ -63,10 +63,10 @@ export function JobCard({ job }: JobCardProps) {
               />
             </div>
             <div>
-              <h3 className="font-semibold text-lg group-hover:text-primary transition-colors">
+              <h3 className="font-semibold text-lg group-hover:text-primary transition-colors line-clamp-1">
                 {job.title}
               </h3>
-              <div className="flex items-center text-muted-foreground text-sm">
+              <div className="flex items-center text-muted-foreground text-sm truncate">
                 <Building className="h-4 w-4 mr-1" />
                 {job.company}
               </div>
@@ -78,7 +78,7 @@ export function JobCard({ job }: JobCardProps) {
         </div>
       </CardHeader>
 
-      <CardContent className="space-y-3">
+      <CardContent className="space-y-3 flex-1">
         <div className="flex items-center text-sm text-muted-foreground">
           <MapPin className="h-4 w-4 mr-2" />
           {job.location}
@@ -99,7 +99,7 @@ export function JobCard({ job }: JobCardProps) {
         </p>
       </CardContent>
 
-      <CardFooter className="pt-3">
+      <CardFooter className="pt-3 mt-auto">
         <Button asChild className="w-full group-hover:bg-primary/90 transition-colors">
           <Link href={`/jobs/${job.id}`}>
             View Details

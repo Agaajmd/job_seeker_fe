@@ -3,10 +3,10 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence } from '@/components/motion'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet'
-import { Menu, Moon, Sun, Briefcase, User, LogOut, Settings, Bell } from 'lucide-react'
+import { Menu, Moon, Sun, Briefcase, User, LogOut, Settings } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { useAuth } from '@/lib/auth-context'
 import {
@@ -63,7 +63,7 @@ export function Navbar() {
               <Briefcase className="h-8 w-8 text-primary" />
             </motion.div>
             <span className="text-xl font-bold text-primary group-hover:text-primary/80 transition-colors">
-              JobPortal
+              aga job seeker
             </span>
           </Link>
 
@@ -115,13 +115,7 @@ export function Navbar() {
             {/* User Menu or Login */}
             {user ? (
               <div className="flex items-center space-x-2">
-                {/* Notifications */}
-                <Button variant="ghost" size="icon" className="relative">
-                  <Bell className="h-5 w-5" />
-                  <Badge className="absolute -top-1 -right-1 h-5 w-5 p-0 text-xs">
-                    3
-                  </Badge>
-                </Button>
+                {/* Notifications removed */}
 
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
@@ -148,17 +142,19 @@ export function Navbar() {
                     </div>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem asChild>
-                      <Link href={user.role === 'hr' ? '/hr/dashboard' : '/dashboard'}>
+                      <Link href={user.role === 'hr' ? '/hr/dashboard' : '/activity'}>
                         <User className="mr-2 h-4 w-4" />
-                        Dashboard
+                        {user.role === 'hr' ? 'Dashboard HR' : 'Aktivitas'}
                       </Link>
                     </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                      <Link href="/profile">
-                        <Settings className="mr-2 h-4 w-4" />
-                        Profil
-                      </Link>
-                    </DropdownMenuItem>
+                    {user.role !== 'hr' && (
+                      <DropdownMenuItem asChild>
+                        <Link href="/profile">
+                          <Settings className="mr-2 h-4 w-4" />
+                          Profil
+                        </Link>
+                      </DropdownMenuItem>
+                    )}
                     <DropdownMenuSeparator />
                     <DropdownMenuItem onClick={handleLogout}>
                       <LogOut className="mr-2 h-4 w-4" />

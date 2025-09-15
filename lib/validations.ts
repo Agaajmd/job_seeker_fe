@@ -40,6 +40,7 @@ export const registerSchema = Joi.object({
   photoProfile: Joi.string().optional(),
 });
 
+<<<<<<< HEAD
 export const updateProfileSchema = Joi.object({
   username: Joi.string()
     .min(5)
@@ -70,6 +71,23 @@ export const updateProfileSchema = Joi.object({
   cv: Joi.string().optional(),
   photoProfile: Joi.string().optional(),
 });
+=======
+export const profileSchema = z.object({
+  name: z.string().min(2, 'Nama minimal 2 karakter'),
+  email: z.string().email('Email tidak valid'),
+  phone: z.string().optional(),
+  location: z.string().optional(),
+  bio: z.string().optional(),
+  headline: z.string().max(120, 'Headline terlalu panjang').optional(),
+  currentPosition: z.string().max(120, 'Posisi terlalu panjang').optional(),
+  website: z.string().url('URL tidak valid').optional().or(z.literal('')),
+  linkedin: z.string().url('URL tidak valid').optional().or(z.literal('')),
+  github: z.string().url('URL tidak valid').optional().or(z.literal('')),
+  openToWork: z.boolean().default(true).optional(),
+  expectedSalary: z.string().optional(),
+  skills: z.array(z.string()).optional()
+})
+>>>>>>> 749161f (add companies and about)
 
 export const getUserSchema = Joi.object({
   search: Joi.string().optional(),

@@ -1,7 +1,12 @@
 'use client'
 
+<<<<<<< HEAD
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
+=======
+import { useState } from 'react'
+import { motion } from '@/components/motion'
+>>>>>>> 749161f (add companies and about)
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Card, CardContent } from '@/components/ui/card'
@@ -13,6 +18,11 @@ import { Footer } from '@/components/footer'
 import { JobCard } from '@/components/job-card'
 import { PageTransition } from '@/components/page-transition'
 import { mockJobs, jobCategories } from '@/lib/mock-data'
+
+function seededRandom(seed: number) {
+  let x = Math.sin(seed) * 10000
+  return x - Math.floor(x)
+}
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -42,6 +52,7 @@ export default function HomePage() {
     { icon: TrendingUp, label: 'Tingkat Sukses', value: '95%', color: 'text-orange-600' },
   ]
 
+<<<<<<< HEAD
   const [categories, setCategories] = useState(() => (
     jobCategories.slice(0, 8).map((category, index) => ({
       name: category,
@@ -67,6 +78,22 @@ export default function HomePage() {
       }))
     );
   }, []);
+=======
+  const categories = jobCategories.slice(0, 8).map((category, index) => ({
+    name: category,
+    count: Math.floor(seededRandom(index + 1) * 2000) + 500,
+    color: [
+      'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300',
+      'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300',
+      'bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-300',
+      'bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-300',
+      'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300',
+      'bg-teal-100 text-teal-800 dark:bg-teal-900 dark:text-teal-300',
+      'bg-pink-100 text-pink-800 dark:bg-pink-900 dark:text-pink-300',
+      'bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-300'
+    ][index % 8]
+  }))
+>>>>>>> 749161f (add companies and about)
 
   const handleSearch = () => {
     const params = new URLSearchParams()
@@ -281,7 +308,7 @@ export default function HomePage() {
                   name: "Ahmad Rizki",
                   role: "Software Engineer",
                   company: "TechCorp",
-                  content: "JobPortal membantu saya menemukan pekerjaan impian sebagai software engineer. Prosesnya mudah dan cepat!",
+                  content: "aga job seeker membantu saya menemukan pekerjaan impian sebagai software engineer. Prosesnya mudah dan cepat!",
                   avatar: "/placeholder.svg?height=60&width=60"
                 },
                 {

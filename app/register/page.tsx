@@ -3,8 +3,13 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
+<<<<<<< HEAD
 import { joiResolver } from '@hookform/resolvers/joi'
 import { motion } from 'framer-motion'
+=======
+import { zodResolver } from '@hookform/resolvers/zod'
+import { motion } from '@/components/motion'
+>>>>>>> 749161f (add companies and about)
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -28,8 +33,13 @@ export default function RegisterPage() {
   const { register, isLoading } = useAuth()
   const router = useRouter()
 
+<<<<<<< HEAD
   const form = useForm({
     resolver: joiResolver(registerSchema),
+=======
+  const form = useForm<RegisterFormData>({
+    resolver: zodResolver(registerSchema) as any,
+>>>>>>> 749161f (add companies and about)
     defaultValues: {
       username: '',
       email: '',
@@ -43,6 +53,7 @@ export default function RegisterPage() {
     }
   })
 
+<<<<<<< HEAD
   const onSubmit = async (data: any) => {
     try {
       await mutateAsync({
@@ -51,6 +62,17 @@ export default function RegisterPage() {
       });
       router.push(userType === 'HRD' ? '/hr/dashboard' : '/dashboard');
     } catch (err: any) {
+=======
+  const onSubmit = async (data: RegisterFormData) => {
+    const success = await register({
+      ...data,
+      role: userType
+    })
+    
+    if (success) {
+      router.push(userType === 'hr' ? '/hr/dashboard' : '/activity')
+    } else {
+>>>>>>> 749161f (add companies and about)
       form.setError('root', {
         message: err.message || 'Terjadi kesalahan saat mendaftar'
       });
@@ -104,7 +126,7 @@ export default function RegisterPage() {
                       </TabsTrigger>
                     </TabsList>
 
-                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                    <form onSubmit={(form.handleSubmit as any)(onSubmit)} className="space-y-4">
                       {form.formState.errors.root && (
                         <Alert variant="destructive">
                           <AlertDescription>{form.formState.errors.root.message}</AlertDescription>

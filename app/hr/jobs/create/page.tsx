@@ -2,9 +2,9 @@
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import { useForm, useFieldArray } from 'react-hook-form'
+import { useForm, useFieldArray, type SubmitHandler } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { motion } from 'framer-motion'
+import { motion } from '@/components/motion'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -19,14 +19,13 @@ import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
 import { PageTransition } from '@/components/page-transition'
 import { useAuth } from '@/lib/auth-context'
-import { useToast } from '@/hooks/use-toast'
 import { jobSchema, JobFormData } from '@/lib/validations'
 import { mockJobs, jobCategories } from '@/lib/mock-data'
 import { Job } from '@/lib/types'
 
 const jobTypes = [
-  { value: 'full-time', label: 'Full Time' },
-  { value: 'part-time', label: 'Part Time' },
+  { value: 'full-time', label: 'Penuh Waktu' },
+  { value: 'part-time', label: 'Paruh Waktu' },
   { value: 'contract', label: 'Kontrak' },
   { value: 'internship', label: 'Magang' }
 ]
@@ -34,13 +33,12 @@ const jobTypes = [
 export default function CreateJobPage() {
   const { user } = useAuth()
   const router = useRouter()
-  const { toast } = useToast()
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [newRequirement, setNewRequirement] = useState('')
   const [newBenefit, setNewBenefit] = useState('')
 
   const form = useForm<JobFormData>({
-    resolver: zodResolver(jobSchema),
+    resolver: zodResolver(jobSchema) as any,
     defaultValues: {
       title: '',
       company: '',
@@ -57,12 +55,12 @@ export default function CreateJobPage() {
     }
   })
 
-  const { fields: requirementFields, append: appendRequirement, remove: removeRequirement } = useFieldArray({
+  const { fields: requirementFields, append: appendRequirement, remove: removeRequirement } = (useFieldArray as any)({
     control: form.control,
     name: 'requirements'
   })
 
-  const { fields: benefitFields, append: appendBenefit, remove: removeBenefit } = useFieldArray({
+  const { fields: benefitFields, append: appendBenefit, remove: removeBenefit } = (useFieldArray as any)({
     control: form.control,
     name: 'benefits'
   })
@@ -74,7 +72,7 @@ export default function CreateJobPage() {
     }
 
     if (user.role !== 'hr') {
-      router.push('/dashboard')
+      router.push('/activity')
       return
     }
 
@@ -84,7 +82,7 @@ export default function CreateJobPage() {
     }
   }, [user, router, form])
 
-  const onSubmit = async (data: JobFormData) => {
+  const onSubmit: SubmitHandler<JobFormData> = async (data) => {
     setIsSubmitting(true)
     
     try {
@@ -116,18 +114,11 @@ export default function CreateJobPage() {
       // Add to mock data
       mockJobs.push(newJob)
 
-      toast({
-        title: "Lowongan berhasil dibuat",
-        description: "Lowongan kerja telah dipublikasikan dan dapat dilihat oleh pencari kerja.",
-      })
+  // Notification removed
 
       router.push('/hr/dashboard')
     } catch (error) {
-      toast({
-        title: "Gagal membuat lowongan",
-        description: "Terjadi kesalahan saat membuat lowongan kerja.",
-        variant: "destructive"
-      })
+      // Notification removed
     } finally {
       setIsSubmitting(false)
     }
@@ -135,14 +126,14 @@ export default function CreateJobPage() {
 
   const addRequirement = () => {
     if (newRequirement.trim()) {
-      appendRequirement(newRequirement.trim())
+  appendRequirement(newRequirement.trim() as any)
       setNewRequirement('')
     }
   }
 
   const addBenefit = () => {
     if (newBenefit.trim()) {
-      appendBenefit(newBenefit.trim())
+  appendBenefit(newBenefit.trim() as any)
       setNewBenefit('')
     }
   }
@@ -198,11 +189,11 @@ export default function CreateJobPage() {
                     <CardContent className="space-y-4">
                       <div className="space-y-2">
                         <Label htmlFor="title">Judul Lowongan *</Label>
-                        <Input
-                          id="title"
-                          placeholder="e.g. Senior Frontend Developer"
-                          {...form.register('title')}
-                        />
+                          <Input
+                            id="title"
+                            placeholder="cth. Senior Frontend Developer"
+                            {...form.register('title')}
+                          />
                         {form.formState.errors.title && (
                           <p className="text-sm text-destructive">
                             {form.formState.errors.title.message}
@@ -229,7 +220,7 @@ export default function CreateJobPage() {
                           <Label htmlFor="location">Lokasi *</Label>
                           <Input
                             id="location"
-                            placeholder="e.g. Jakarta, Indonesia"
+                            placeholder="cth. Jakarta, Indonesia"
                             {...form.register('location')}
                           />
                           {form.formState.errors.location && (
@@ -406,7 +397,7 @@ export default function CreateJobPage() {
                     </CardHeader>
                     <CardContent className="space-y-4">
                       <div className="space-y-3">
-                        {requirementFields.map((field, index) => (
+                        {requirementFields.map((field: any, index: any) => (
                           <div key={field.id} className="flex items-center gap-2">
                             <Input
                               {...form.register(`requirements.${index}` as const)}
@@ -463,7 +454,7 @@ export default function CreateJobPage() {
                     </CardHeader>
                     <CardContent className="space-y-4">
                       <div className="space-y-3">
-                        {benefitFields.map((field, index) => (
+                        {benefitFields.map((field: any, index: any) => (
                           <div key={field.id} className="flex items-center gap-2">
                             <Input
                               {...form.register(`benefits.${index}` as const)}

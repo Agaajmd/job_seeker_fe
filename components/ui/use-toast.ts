@@ -191,4 +191,5 @@ function useToast() {
   }
 }
 
-export { useToast, toast }
+// Deprecated UI use-toast kept for compatibility; re-export from hooks no-op
+export { useToast, toast } from "@/hooks/use-toast"
